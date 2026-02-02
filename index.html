@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Maxie 🎂</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", Arial, sans-serif; }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffd1dc, #ff7aa2);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .card {
+      width: min(560px, 92vw);
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(12px);
+      padding: 38px 28px;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      z-index: 10;
+      animation: popIn 0.9s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .btnRow {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 14px;
+      background: #ff3f6f;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.2);
+      user-select: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); background: #ff1f59; }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn.secondary:hover {
+      background: rgba(255,255,255,0.32);
+      transform: translateY(-2px);
+    }
+
+    .note {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      margin-top: 12px;
+    }
+
+    /* Message Modal */
+    .modalOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      z-index: 50;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: min(680px, 95vw);
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: left;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+      position: relative;
+      animation: popIn 0.25s ease;
+    }
+
+    .modal h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.22);
+    }
+
+    .letter {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      opacity: 0.98;
+      padding: 12px 12px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .closeBtn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.2s ease;
+    }
+    .closeBtn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 70px;
+      height: 90px;
+      border-radius: 50% 50% 45% 45%;
+      bottom: -140px;
+      animation: floatUp linear infinite;
+      opacity: 0.95;
+      z-index: 2;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.18));
+    }
+
+    .balloon:after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 65px;
+      background: rgba(255,255,255,0.85);
+      left: 50%;
+      top: 88px;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-125vh) rotate(12deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 16px;
+      top: -20px;
+      opacity: 0.95;
+      animation: fall linear infinite;
+      z-index: 1;
+      border-radius: 3px;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(720deg); }
+    }
+
+    /* little heart sparkle */
+    .spark {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.9;
+      animation: sparkle 1.2s ease forwards;
+      z-index: 3;
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-80px) scale(1.15); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>🎉 Happy Birthday, Maxie! 🎂</h1>
+
+    <p class="subtitle">
+      A small surprise for you 💗 <br />
+      Click the buttons below — I made this with genuine intentions.
+    </p>
+
+    <div class="btnRow">
+      <button class="btn" onclick="startParty()">🎊 Start the Party</button>
+      <button class="btn secondary" onclick="openLetter()">💌 Read My Message</button>
+      <button class="btn secondary" onclick="playDubidubi()">🎶 Dubidubidapdap</button>
+    </div>
+
+    <p class="note">
+      (Tip: Press “Start the Party” first for balloons + confetti ✨)
+    </p>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay">
+    <div class="modal">
+      <button class="closeBtn" onclick="closeLetter()">✕</button>
+      <h2>💌 For Maxie</h2>
+
+      <div class="letter">
+        I know we’re not official… and I’m not forcing anything.<br>
+        But I want you to know—my intentions with you are real. <br><br>
+
+        I’m sorry about what happened recently.<br>
+        I know the wound is still fresh, and I respect that.<br>
+        I’m not here to defend myself… I’m here to make things right. I will be the man you deserve. <br><br>
+
+        So today, I’ll just say this:<br>
+        <b>I’m choosing you—slowly, sincerely, respectful, and more understanding.</b> <br><br>
+
+        <b>Happy birthday, Maxie.</b> 🤍
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let partyStarted = false;
+
+    function randomColor() {
+      const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#c77dff", "#ff9f1c"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = randomColor();
+      balloon.style.animationDuration = (6 + Math.random() * 6) + "s";
+      balloon.style.transform = `scale(${0.7 + Math.random() * 0.85})`;
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 14000);
+    }
+
+    function createConfetti() {
+      const conf = document.createElement("div");
+      conf.classList.add("confetti");
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.background = randomColor();
+      conf.style.animationDuration = (2 + Math.random() * 4) + "s";
+      conf.style.width = (6 + Math.random() * 10) + "px";
+      conf.style.height = (10 + Math.random() * 14) + "px";
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 6500);
+    }
+
+    function sparkle(x, y) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.textContent = Math.random() > 0.5 ? "💗" : "✨";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
+    }
+
+    function startParty() {
+      if (partyStarted) return;
+      partyStarted = true;
+
+      setInterval(createBalloon, 520);
+      setInterval(createConfetti, 130);
+
+      // cute sparkles
+      document.addEventListener("click", (e) => {
+        sparkle(e.clientX, e.clientY);
+      });
+    }
+
+    function openLetter() {
+      document.getElementById("modalOverlay").style.display = "flex";
+    }
+
+    function closeLetter() {
+      document.getElementById("modalOverlay").style.display = "none";
+    }
+
+    function playDubidubi() {
+      // Opens YouTube at 2:40 (160 seconds) - guaranteed working
+      window.open("https://www.youtube.com/watch?v=Qq0ixicPm9s&t=160s", "_blank");
+    }
+
+    // close modal when clicking outside
+    document.getElementById("modalOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "modalOverlay") closeLetter();
+    });
+  </script>
+</body>
+</html>
